@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Portfolio – Tobacco Dependence Service | CoSTED, PAU, Day Surgery, IT, Smoke-Free</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --kch-blue: #003087;
+    --kch-blue-light: #0058b8;
+    --accent: #00a499;
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --muted: #5a6573;
+    --border: #e2e6ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header.hero {
+    background: linear-gradient(135deg, var(--kch-blue) 0%, var(--kch-blue-light) 100%);
+    color: white;
+    padding: 48px 32px 56px;
+    text-align: center;
+  }
+  header.hero h1 {
+    margin: 0 0 8px;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  header.hero .subtitle {
+    font-size: 17px;
+    opacity: 0.92;
+    margin: 0 0 18px;
+  }
+  header.hero .role {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.4);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 56px;
+  }
+  .intro {
+    background: var(--card);
+    margin-top: -28px;
+    border-radius: 12px;
+    padding: 28px 32px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+  }
+  .intro h2 {
+    margin: 0 0 10px;
+    color: var(--kch-blue);
+    font-size: 20px;
+  }
+  .intro p { margin: 0 0 12px; color: #2a2f38; font-size: 15px; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .stat {
+    background: #eef3fb;
+    border-left: 4px solid var(--kch-blue);
+    padding: 14px 16px;
+    border-radius: 6px;
+  }
+  .stat .num {
+    display: block;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--kch-blue);
+  }
+  .stat .lbl {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  section.block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-top: 24px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  section.block h2 {
+    margin: 0 0 6px;
+    color: var(--kch-blue);
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  section.block h2 .tag {
+    font-size: 12px;
+    background: var(--accent);
+    color: white;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  section.block .lead {
+    color: var(--muted);
+    margin: 0 0 18px;
+    font-size: 14.5px;
+  }
+  section.block ul { padding-left: 20px; margin: 0 0 14px; }
+  section.block li { margin-bottom: 8px; font-size: 14.5px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fcfdff;
+    display: flex;
+    flex-direction: column;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  }
+  .card .thumb {
+    height: 150px;
+    background: linear-gradient(135deg, #003087 0%, #00a499 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    padding: 10px;
+  }
+  .card img.thumb {
+    height: 180px;
+    object-fit: cover;
+    width: 100%;
+    display: block;
+  }
+  .card .body { padding: 14px 16px; flex: 1; }
+  .card h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: var(--kch-blue);
+  }
+  .card p { margin: 0 0 10px; font-size: 13.5px; color: #444; }
+  .card a.btn {
+    display: inline-block;
+    background: var(--kch-blue);
+    color: white;
+    padding: 7px 14px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .card a.btn:hover { background: var(--kch-blue-light); }
+  .card .ftype {
+    display: inline-block;
+    background: #ffefd6;
+    color: #8a4b00;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+  }
+  .card .ftype.pdf { background: #fde0e0; color: #a01515; }
+  .card .ftype.img { background: #d9efe7; color: #006c5b; }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .gallery figure {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .gallery img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+  .gallery figcaption {
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--muted);
+    background: #fafbfd;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 28px 16px;
+    font-size: 13px;
+  }
+  footer strong { color: var(--kch-blue); }
+
+  @media (max-width: 600px) {
+    header.hero { padding: 36px 18px 44px; }
+    header.hero h1 { font-size: 26px; }
+    .container { padding: 0 14px 40px; }
+    section.block { padding: 22px 18px; }
+    .intro { padding: 22px 18px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <h1>Tobacco Dependence Service Portfolio</h1>
+    <p class="subtitle">CoSTED rollout · Stop b4 the Op · Inpatients · Integrated Therapies · Smoke-Free Site</p>
+    <span class="role">Submitted in support of application for Tobacco Dependence Advisor – King's College Hospital NHS Foundation Trust</span>
+  </header>
+
+  <div class="container">
+
+    <div class="intro">
+      <h2>About this portfolio</h2>
+      <p>
+        This portfolio supplements my TRAC application for the Tobacco Dependence
+        Advisor role (CoSTED, Stop b4 Op, Inpatients &amp; IT). It collects the
+        presentations, training materials and promotional work I have delivered
+        as part of the CoSTED rollout at <strong>West Suffolk NHS Foundation
+        Trust</strong> – from the service's earliest stage in the Emergency
+        Department, through to expansion into the Pre-Assessment Unit, Day
+        Surgery Unit and Integrated Therapies.
+      </p>
+      <p>
+        Our service has been recognised as one of the strongest CoSTED
+        implementations in the East of England, with several other Trusts now
+        adopting the same protocol and shadowing our team to set up their own
+        costed services.
+      </p>
+
+      <div class="stats">
+        <div class="stat"><span class="num">2020+</span><span class="lbl">CoSTED rollout from initial stage</span></div>
+        <div class="stat"><span class="num">5+</span><span class="lbl">Clinical pathways embedded</span></div>
+        <div class="stat"><span class="num">National</span><span class="lbl">CoSTED Implementation Meeting presenter</span></div>
+        <div class="stat"><span class="num">East of England</span><span class="lbl">Regional consultancy &amp; shadowing host</span></div>
+      </div>
+    </div>
+
+    <!-- 1. CoSTED -->
+    <section class="block" id="costed">
+      <h2>1. CoSTED – Cessation of Smoking Treatment in the Emergency Department <span class="tag">Lead area</span></h2>
+      <p class="lead">
+        Embedded the CoSTED model in the WSFT Emergency Department – screening,
+        nicotine vape provision, brief advice and post-discharge follow-up.
+        Presented the West Suffolk service overview at the National CoSTED
+        Implementation Meeting and the East of England Regional Meeting.
+      </p>
+      <ul>
+        <li>Designed and embedded the costed pathway from initial pilot to routine ED practice.</li>
+        <li>Delivered ED governance presentations to secure clinical engagement.</li>
+        <li>Hosted shadowing visits from other Trusts adopting our protocol.</li>
+      </ul>
+
+      <div class="grid">
+        <div class="card">
+          <div class="thumb">CoSTED Service Pathway</div>
+          <div class="body">
+            <span class="ftype pdf">PDF</span>
+            <h3>CoSTED Service Pathway</h3>
+            <p>Service pathway diagram used to embed CoSTED at WSFT.</p>
+            <a class="btn" href="attachments/CoSTED Service Pathway.ashx.pdf" target="_blank">Open PDF</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="thumb">National CoSTED Evaluation</div>
+          <div class="body">
+            <span class="ftype">PPTX</span>
+            <h3>WSFT National CoSTED Evaluation</h3>
+            <p>Presentation given at the National CoSTED Implementation Meeting.</p>
+            <a class="btn" href="attachments/WSFT National COSTED Evaluation Meeting Presentation.pptx" target="_blank">Open Slides</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="thumb">Final CoSTED Presentation</div>
+          <div class="body">
+            <span class="ftype">PPTX</span>
+            <h3>Final CoSTED Presentation</h3>
+            <p>End-of-rollout summary covering outcomes and next steps.</p>
+            <a class="btn" href="attachments/Final_CostED_Presentation.pptx" target="_blank">Open Slides</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PAU / Stop b4 the Op -->
+    <section class="block" id="pau">
+      <h2>2. Pre-Assessment Unit (PAU) &amp; Stop b4 the Op <span class="tag">Service expansion</span></h2>
+      <p class="lead">
+        Extended the CoSTED model into elective surgical pathways. Built a
+        protocol for offering tobacco dependence treatment in PAU and Day
+        Surgery, aligning with the Stop b4 the Op model and supporting better
+        peri-operative outcomes.
+      </p>
+      <ul>
+        <li>Designed PAU referral and treatment workflow.</li>
+        <li>Trained Day Surgery and pre-assessment nurses on VBA, NRT and vape provision.</li>
+        <li>Liaised with surgical and anaesthetic teams to embed the pathway.</li>
+      </ul>
+
+      <div class="grid">
+        <div class="card">
+          <div class="thumb">PAU Presentation</div>
+          <div class="body">
+            <span class="ftype">PPTX</span>
+            <h3>PAU Presentation</h3>
+            <p>Service introduction and pathway for the Pre-Assessment Unit.</p>
+            <a class="btn" href="attachments/PAU presentation.pptx" target="_blank">Open Slides</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="thumb">NMCC Presentation</div>
+          <div class="body">
+            <span class="ftype">PPTX</span>
+            <h3>NMCC Presentation</h3>
+            <p>Multidisciplinary clinical context and service integration.</p>
+            <a class="btn" href="attachments/NMCC_presentation.pptx" target="_blank">Open Slides</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Integrated Therapies / Physiotherapy -->
+    <section class="block" id="integrated">
+      <h2>3. Integrated Therapies – Physiotherapy &amp; MDT Training <span class="tag">Education</span></h2>
+      <p class="lead">
+        Delivered tobacco dependence training to the Integrated Therapies team
+        and physiotherapy colleagues, supporting consistent VBA delivery and
+        embedding tobacco dependence into rehab and post-op pathways.
+      </p>
+      <ul>
+        <li>Tailored VBA training for AHPs.</li>
+        <li>NRT and vape education for non-prescribing teams.</li>
+        <li>Linked tobacco dependence into respiratory rehab conversations.</li>
+      </ul>
+
+      <div class="grid">
+        <div class="card">
+          <div class="thumb">Smoking Cessation – Physiotherapy</div>
+          <div class="body">
+            <span class="ftype">PPTX</span>
+            <h3>Smoking Cessation: Physiotherapy</h3>
+            <p>Training pack delivered to the physiotherapy / IT team.</p>
+            <a class="btn" href="attachments/Smoking Cessation_physiotherapy.pptx" target="_blank">Open Slides</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. National No-Smoking Day & promotion -->
+    <section class="block" id="nosmokingday">
+      <h2>4. National No Smoking Day &amp; Stoptober Promotion <span class="tag">Public engagement</span></h2>
+      <p class="lead">
+        Led trust-wide promotional activity for No Smoking Day (11 March),
+        Stoptober and the Smoke-Free Generation campaign – engaging staff,
+        patients and visitors at multiple sites across the trust.
+      </p>
+      <ul>
+        <li>Awareness stands and patient engagement events.</li>
+        <li>Staff smoking cessation programme – lead role.</li>
+        <li>Materials and signage co-produced with comms.</li>
+      </ul>
+
+      <div class="gallery">
+        <figure>
+          <img src="attachments/11th March non smoking day photo.jpg" alt="No Smoking Day – 11 March promotional event">
+          <figcaption>National No Smoking Day – 11 March awareness event.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5. Smoke-Free Site -->
+    <section class="block" id="smokefree">
+      <h2>5. Smoke-Free Site Policy &amp; Promotion <span class="tag">Policy &amp; comms</span></h2>
+      <p class="lead">
+        Supported the publication and rollout of the WSFT Smoke-Free Site
+        policy, including the Annual Trust Member Meeting in October 2025.
+        Promoted the policy across clinical and non-clinical areas through
+        signage, staff briefings and patient-facing materials.
+      </p>
+      <ul>
+        <li>Smoke-Free site policy implementation and stakeholder engagement.</li>
+        <li>Patient and staff-facing signage rolled out across the estate.</li>
+        <li>Active escalation pathway for breaches and support offers.</li>
+      </ul>
+
+      <div class="gallery">
+        <figure>
+          <img src="attachments/Smoke fee zone.jpg" alt="Smoke-Free Zone signage at West Suffolk Hospital">
+          <figcaption>Smoke-Free Zone signage – site rollout.</figcaption>
+        </figure>
+        <figure>
+          <img src="attachments/Smokefree2.png" alt="Smoke-Free site campaign material">
+          <figcaption>Smoke-Free site campaign material.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 6. CPD & recognition -->
+    <section class="block" id="cpd">
+      <h2>6. Continuing Professional Development (2025) <span class="tag">CPD</span></h2>
+      <p class="lead">
+        A snapshot of recent CPD relevant to the Tobacco Dependence Advisor
+        role at King's College Hospital.
+      </p>
+      <ul>
+        <li><strong>Feb–Mar 2025</strong> – Health Coaching training (3-part); applied coaching principles to patient consultations.</li>
+        <li><strong>10 Apr 2025</strong> – Shared Decision-Making workshop; strengthened SDM in tobacco dependency discussions.</li>
+        <li><strong>25 Apr 2025</strong> – CoSTED service presentation to Public Health Director, consultant, manager and team.</li>
+        <li><strong>15 May 2025</strong> – VBA &amp; NRT/Vape training delivered to Day Surgery nurses; Mid-CoSTED presentation to ED Governance; National CoSTED Implementation Meeting; East of England Regional Meeting (consultancy on regional implementation).</li>
+        <li><strong>Ongoing</strong> – Lead for staff smoking cessation programme; planning service extension to Outpatient Department (OPD).</li>
+        <li><strong>Oct 2025</strong> – Annual Trust Member Meeting – Smoke-Free site policy; multiple Stoptober events across the trust.</li>
+      </ul>
+    </section>
+
+  </div>
+
+  <footer>
+    Portfolio prepared for <strong>King's College Hospital NHS Foundation Trust</strong> – Tobacco Dependence Advisor application.<br>
+    All presentations and images are linked from the <code>attachments/</code> folder bundled with this portfolio.
+  </footer>
+
+</body>
+</html>
